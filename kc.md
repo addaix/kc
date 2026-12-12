@@ -1,4 +1,4 @@
-> built 2026-11-22 14:01 UTC from 39e7923 (main) · kc 0.0.8. Details: build_info.json
+> built 2026-12-12 11:33 UTC from b6d432e (main) · kc 0.0.8. Details: build_info.json
 
 # index.html.md
 
@@ -59,7 +59,7 @@ that plan is approved, so treat anything here as provisional.
 
 # About this build
 
-This documentation was built on **2026-11-22 14:01 UTC** from commit <a href="https://github.com/addaix/kc/commit/39e79230a32c6f6fcfe5a91977cf0f029f4ecf47"><code>39e7923</code></a> on branch <code>main</code>, for **kc 0.0.8** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-12 11:33 UTC** from commit <a href="https://github.com/addaix/kc/commit/b6d432e514baa067a1a9c7a59d146b7130f81239"><code>b6d432e</code></a> on branch <code>main</code>, for **kc 0.0.8** (from <code>pyproject.toml</code>).
 
 #### WARNING
 The documentation and the package may be misaligned:
@@ -70,7 +70,7 @@ The documentation and the package may be misaligned:
 
 |                     |                                                                                                                                                  |
 |---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/addaix/kc/commit/39e79230a32c6f6fcfe5a91977cf0f029f4ecf47"><code>39e79230a32c6f6fcfe5a91977cf0f029f4ecf47</code></a> |
+| Commit              | <a href="https://github.com/addaix/kc/commit/b6d432e514baa067a1a9c7a59d146b7130f81239"><code>b6d432e514baa067a1a9c7a59d146b7130f81239</code></a> |
 | Branch              | <code>main</code>                                                                                                                                |
 | Tags at this commit | none                                                                                                                                             |
 | Working tree        | clean                                                                                                                                            |
@@ -81,15 +81,15 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>addaix/kc</code>                                                                     |
-| Run          | <a href="https://github.com/addaix/kc/actions/runs/45030375033">45030375033</a>            |
+| Run          | <a href="https://github.com/addaix/kc/actions/runs/48969098117">48969098117</a>            |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>39e79230a32c6f6fcfe5a91977cf0f029f4ecf47</code> (in the history of the built commit) |
+| Event commit | <code>b6d432e514baa067a1a9c7a59d146b7130f81239</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.23  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -114,8 +114,8 @@ Latest release: <a href="https://pypi.org/project/kc/0.0.7/">0.0.7</a>, older th
 
 ```bash
 git clone https://github.com/addaix/kc && cd kc
-git checkout 39e79230a32c6f6fcfe5a91977cf0f029f4ecf47
-pip install "epythet==0.2.23"
+git checkout b6d432e514baa067a1a9c7a59d146b7130f81239
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

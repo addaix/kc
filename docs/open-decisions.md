@@ -10,7 +10,9 @@ Four parts per entry: **Question**, **Options**, **Settled by** — an experimen
 
 ## Placement — the decision the exchange reopened
 
-### D13. Does an access-control vocabulary belong inside `ir`
+### D13. Does an access-control vocabulary belong inside `ir` — settled: no, a predicate seam instead
+
+**Settled (option ii, for the vocabulary).** [i2mint/ir#198](https://github.com/i2mint/ir/pull/198) (merged) added `doc_filter=`, a predicate over record metadata applied before ranking, and kept `ir` free of auth concepts: callers translate their own access vocabulary into the predicate. `Grant`, the reserved fields and `guarded()` do not land in `ir`. By this document's terms that is the written refusal that revives kc, so D23, D1 and D21 are live.
 
 **Question.** `ir` is offline, local-first and single-user by declared policy (`ir/policy.py:41`). Landing `Grant`, the reserved fields and `guarded()` there is now the plan; only the owner can accept or refuse it.
 
@@ -20,31 +22,31 @@ Four parts per entry: **Question**, **Options**, **Settled by** — an experimen
 
 **Seam.** none — a routing decision, and the load-bearing one.
 
-### D23. If `ir` refuses, where does the wrapper live
+### D23. Where does the wrapper live — live since D13 settled
 
-**Question.** A refusal under D13 leaves the contract homeless.
+**Question.** `ir` took the `doc_filter=` seam but not the vocabulary (D13), which leaves the contract homeless.
 
 **Options.** (i) `priv`, beside `claude_transcripts` and `align` — zero-dependency, already home to the `Finding` shape the checks adopt and to the weekly channel that reads them. (ii) Its own distribution. (iii) `lacing` — struck: provenance vocabulary but no retrieval operator, and its Postgres store already answered the access question by binding `(owner_id, project_id)` at construction.
 
 **Settled by.** How many repos consume the contract. One is a module; three with independent release cycles is a distribution. Today: zero, so (i) is the honest default.
 
-**Seam.** none — contingent on D13.
+**Seam.** none — D13 is settled, so this is the next decision.
 
 ---
 
 ## Blocked on the owner
 
-### D1. Who publishes the distribution — moot unless D13 refuses
+### D1. Who publishes the distribution — live: D13 settled against `ir`
 
 **Question.** Two corrections. PyPI `kc` belongs to the owner's **own second publishing identity**, so a transfer is self-service, not third-party-blocked — but that fleet is live (`kc` 0.0.7 shipped 2026-08-29, meaning "Utils for filtering"). `thorwhalen/kc` returns 404; the checkout has no remote.
 
 **Options.** (i) Transfer repo and project. (ii) Publish from the second identity. (iii) A different name. (iv) Nothing — it lands in `ir`.
 
-**Settled by.** D13. Under (iv) this entry retires unanswered, its most likely end. If a distribution survives, the credential work moves **ahead of the first commit** as a `manual-task` issue, not to first release.
+**Settled by.** D23. D13 is settled (`ir` kept only the `doc_filter=` seam), so (iv) is out and this entry follows where the wrapper lives: if D23 lands it in `priv` as a module, it retires there; if it becomes a distribution, the credential work moves **ahead of the first commit** as a `manual-task` issue, not to first release.
 
-**Seam.** none — a credential fact, contingent on D13.
+**Seam.** none — a credential fact, follows D23 (D13 is settled).
 
-### D21. If revived, the `kc` name or a new one
+### D21. Is the `kc` name taken or a new one — live with D1
 
 **Question.** Taking `kc` means removing a package from an active fleet's publish ledger and changing what `pip install kc` means for anyone who depended on it.
 
@@ -52,7 +54,7 @@ Four parts per entry: **Question**, **Options**, **Settled by** — an experimen
 
 **Settled by.** Whether the published `kc` has downloads attributable to a real consumer. None → (i) is clean; any → (ii), since a semantic hijack is not worth a parked name. Deciding before a first release costs one command; after, a yank.
 
-**Seam.** none — contingent on D13.
+**Seam.** none — contingent on D23 producing a distribution.
 
 ---
 

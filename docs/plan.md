@@ -147,7 +147,7 @@ CHECKS = (check_reader_enforcement, check_unreadable_records, check_records_stam
 - **`tests/test_leakage.py` cannot be made to pass against the default retriever.** Then the central promise is unavailable and the output is a bug report on `ir/retrieve.py`, not a release.
 - **`ir` stops pre-filtering, or the `filter_fields` merge order changes.** Previously that silently broke a promise across a package boundary; it is now a red test in the same suite as the change.
 - **The per-principal lexical-index cache blows memory.** `_candidate_key(surfaces, filter)` (`ir/retrieve.py:136-146`) puts the serialised filter in the BM25 cache key, so each distinct principal set builds its own index over its own candidate set. **Measure this now** against the real `skills` and `packages` corpora with two synthetic principal sets, rather than waiting for it to fire (D17).
-- **`ir`'s owner declines the vocabulary in writing.** Then the wrapper needs a home and a distribution is the honest answer — the one condition that revives the package (D13, D23).
+- **`ir`'s owner declines the vocabulary in writing.** Then the wrapper needs a home and a distribution is the honest answer — the one condition that revives the package (D13, D23). **Happened:** [i2mint/ir#198](https://github.com/i2mint/ir/pull/198) kept only a `doc_filter=` seam, so D23 is live.
 - **No second consumer within a quarter**, or `reader-enforcement` never fires. Two of the four mechanisms were then speculative and should be cut before anyone depends on them.
 
 

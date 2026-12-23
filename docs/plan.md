@@ -6,7 +6,7 @@
 
 **The contract, unchanged.** A small reserved vocabulary of metadata fields bound into an index *at write time*, plus a wrapper at the retriever boundary composing them into a filter the caller cannot widen, forget or opt out of. Post-filtering is not access control with a latency penalty; it is a leak with a filter drawn over it, and the literature accepts one architecture: bind at ingest, filter inside the retrieval operator before any corpus statistic. Everything that follows is kept: the closure over **one** caller with no `principal=` to forget, refusal rather than degradation, an empty filter never returned on a failure path, deny-overrides as `$in` then `$nin` inside the filter, group *ids* bound and membership never expanded, and a leakage test asserting ids, float **scores** and result count.
 
-**First: the decisive test measured coordination cost, not architectural fit.** The old §1 rested on *"a correct position for a new package requires no published package to change."* Applied consistently that can never return "improve what exists," because improving anything changes a published package. It is a generator of new distributions, not a test — and in a fleet whose own research names unstaffed maintenance as the dominant failure mechanism, that is the wrong instrument. The package it declined to change is `i2mint/ir`: same owner, same fleet, same machine. The cost it minimised is roughly one pull request.
+**First: the decisive test measured coordination cost, not architectural fit.** The old §1 rested on *"a correct position for a new package requires no published package to change."* Applied consistently that can never return "improve what exists," because improving anything changes a published package. It is a generator of new distributions, not a test — and in a fleet whose own research names unstaffed maintenance as the dominant failure mechanism, that is the wrong instrument. The package it declined to change is `i2mint/ir`: same owner, same fleet. The cost it minimised is roughly one pull request.
 
 **Second: the guarantee is borrowed from lines the wrapper cannot reach.** `ir/retrieve.py:427` narrows to `candidates` with the hard filter, and `_bm25_index_for` then builds the lexical index over the survivors only — that ordering is the whole contract, and `ir` maintains it for speed. The old §9 conceded as much by asking `ir` to pin the ordering as a test; if the *test* belongs in `ir`, so does the guarantee. Three further verified facts, each unreachable from outside:
 
@@ -16,7 +16,7 @@
 
 **Third: there is no second principal, and the claimed day-one consumer does not exist** — §7 in full.
 
-**Fourth, weakest but real: the distribution cannot ship.** PyPI `kc` is held by the owner's second publishing identity, published through 0.0.7 on 2026-08-29 meaning "Utils for filtering"; `thorwhalen/kc` returns 404; the checkout has no remote. Taking the name means editing a live fleet's publish ledger for a package with zero consumers, and landing in `ir` makes the question moot.
+**Fourth, weakest but real: the distribution has no free name.** The PyPI name `kc` already carries another package, published through 0.0.7 on 2026-08-29 meaning "Utils for filtering". Reusing it changes what a published name stands for, for a package with zero consumers, and landing in `ir` makes the question moot.
 
 **The one condition that flips this back.** `ir` is offline-and-local-first by declared policy (`ir/policy.py:41`) and its owner could reasonably refuse an access-control vocabulary as scope creep. If that refusal is **in writing** (D13), the wrapper needs a home and a distribution is the honest answer. Ask before writing the code; it costs one issue, and `ir` already ships `select.disclose` and `test_retrieve_guards.py`, so a what-may-be-shown vocabulary is not foreign there.
 
@@ -30,9 +30,9 @@
 
 **Patch 3 — enforcement.** `ir/guard.py`: `guarded(retriever, caller, *, principals_of=…)` returns a closure over **one** caller taking a query and nothing else. The visibility fragment is set membership (`$in` allow, then `$nin` deny, so precedence survives native translation by a backend), never a disjunction of equalities. `guarded` **refuses** any retriever not declaring `prefilters=True`, and a caller-supplied `filter=` naming a reserved field raises. Failure semantics are types, because an empty filter is permit-all and **no failure path may return one**. `reconcile_grants(source, corpus)` is an id-only sweep recomputing grants without refetching bodies, restamping what differs, detecting deletions, returning a monotonic `grants_version` a caller can require.
 
-**Alongside patch 3, three checks in `priv.align`'s `Finding` shape**: `reader-enforcement`, `unreadable-records` (grants resolving to nobody — written, invisible), and **`records-stamped`**, which is new and names a *cause* the other two see only as a symptom. Report never repair; `unavailable` is a separate list from `findings`; one entry in the weekly `priv.upkeep.UPKEEP_CHECKS`. Better still, `guarded()` should refuse at **bind** time rather than serve a corpus with unstamped records (D16). No new surface: `ir` has a CLI and an MCP server, and the guard adds arguments to them.
+**Alongside patch 3, three checks that each return a list of findings**: `reader-enforcement`, `unreadable-records` (grants resolving to nobody — written, invisible), and **`records-stamped`**, which is new and names a *cause* the other two see only as a symptom. Report never repair; `unavailable` is a separate list from `findings`; one entry in whatever periodic maintenance run the fleet has. Better still, `guarded()` should refuse at **bind** time rather than serve a corpus with unstamped records (D16). No new surface: `ir` has a CLI and an MCP server, and the guard adds arguments to them.
 
-**Patch 1 is done when** a deliberate reversion to post-filtering in `ir/retrieve.py` turns the leakage test red. **Patches 2–3 are done when** a search as caller X returns rows that caller Y does not and the probe reports `leaked=False` — with D20 answered first, so the corpus exists and X and Y are not two invoices for one reader.
+**Patch 1 is done when** a deliberate reversion to post-filtering in `ir/retrieve.py` turns the leakage test red. **Patches 2–3 are done when** a search as caller X returns rows that caller Y does not and the probe reports `leaked=False` — with D20 answered first, so the corpus exists and X and Y are two different readers.
 
 ## 3. Explicitly out of scope
 
@@ -47,7 +47,7 @@
 | Connectors and source acquisition | a to-do list of ~40-line `CorpusSource` classmethods, not architecture | `contaix`, `hubcap`, `dn` |
 | Fetch provenance (ETag, `fetched_at`, content-type) | a local copy covers only what came through here | `graze` (upstream) |
 | A uniform `Memory` type, or adapters over mem0 / Zep-Graphiti / Letta | they do not agree what a memory is; each bundles an embedder, a store and an extractor — each is an application | nobody, deliberately |
-| `prune()` or any maintenance verb | one signature over three incompatible semantics, with no way to tell which you got | the findings registry |
+| `prune()` or any maintenance verb | one signature over three incompatible semantics, with no way to tell which you got | the periodic checks (§2) |
 | A registry of systems, a chooser, a drift verifier | the fields that actually rot are the ones a verifier cannot probe | `docs/detail/ecosystem-full.md` |
 | Conflict adjudication, bi-temporality, supersession | bi-temporal modelling cannot hold live disagreement, and no study shows a conflict-preserving store beating latest-wins | measure the base rate first |
 | Controlled vocabulary, entity resolution, knowledge graph | concept-only indexing measured far worse than plain text; graph indexing costs ~40–60× with no consistent return | nobody |
@@ -125,7 +125,7 @@ def guarded(retriever: Retriever, caller: CallerId, *, principals_of: Principals
             max_principals: int = DFLT_MAX_PRINCIPALS,
             require_grants_after: str | None = None) -> Callable[..., Any]: ...
 
-# ir/reconcile.py, ir/probe.py + the findings registry
+# ir/reconcile.py, ir/probe.py + the three checks
 def reconcile_grants(source, corpus, *, grants_of=None) -> ReconcileReport: ...
 def leakage_probe(build, queries, *, caller, decoys, retriever_of) -> ProbeReport: ...
 CHECKS = (check_reader_enforcement, check_unreadable_records, check_records_stamped)
@@ -133,17 +133,17 @@ CHECKS = (check_reader_enforcement, check_unreadable_records, check_records_stam
 
 ## 7. First consumer — honestly, there is not one yet
 
-**There is no day-one consumer, and claiming otherwise was this plan's worst error.** The old §7 named "the two Claude accounts on this machine, indexed into one corpus." That corpus is not registered — `~/.config/ir/corpora.json` holds exactly `skills`, `packages` and `reports` — and `~/.local/share/ir/corpora/sessions` is a 0-byte scaffold from 2026-08-06, so it would have had to be *built in order to be guarded*: the captive consumer D5 says defeats the weak test. And the boundary it would enforce is billing, not confidentiality: the split's own SSOT opens "same person, same way of working" and names its failure mode as spending the wrong subscription. There is one reader.
+**There is no day-one consumer, and claiming otherwise was this plan's worst error.** The old §7 named a corpus that did not exist yet, so it would have had to be *built in order to be guarded*: a captive consumer proves nothing (D5). And one person would have been its only reader, so there would have been nobody to keep out.
 
-**The motivating hazard is real but an authorization filter does not close it.** `~/.local/share/ir/corpora/` holds `trufflepig_fmp` (4.0M) and `trufflepig_p2` (45M) beside the personal corpora, and `ir.discover` takes a *list* of corpus names, so a federated call naming one corpus too many returns client-confidential material into an unrelated context. But those are separate corpora with separate indices, the human who could type that name holds every grant, and an ACL cannot refuse an authorized caller. What closes it is scope hygiene. The one multi-principal story that survives scrutiny is absent from the plan entirely: an **agent** running `discover` over a corpus list is arguably not the same principal as the human who launched it (D15).
+**The motivating hazard is real but an authorization filter does not close it.** One installation of `ir` can hold corpora of different sensitivity side by side, and `ir.discover` takes a *list* of corpus names, so a federated call naming one corpus too many returns confidential material into an unrelated context. But such corpora have separate indices, a person entitled to all of them holds every grant, and an ACL cannot refuse an authorized caller. What closes it is scope hygiene. The one multi-principal story that survives scrutiny is absent from the plan entirely: an **agent** running `discover` over a corpus list is arguably not the same principal as the human who launched it (D15).
 
-**`reelee` is precedent for placement, not a pending adopter.** Its 824-line `authz.py` and 168-line MCP middleware are a capability chokepoint over *projects* at a tool boundary, never touching a ranker or a corpus statistic — so not a refutation of this problem, but a demonstration of where the fleet puts this code when it meets it for real: inside the package that owns the domain, as `lacing/store/postgres.py` did by binding `(owner_id, project_id)` at construction. That fired D4's own kill condition before kc's first commit.
+**The precedent here is about placement.** `lacing/store/postgres.py` put its access check inside the package that owns the domain, binding `(owner_id, project_id)` at construction, and never touches a ranker. That is the outcome D4's kill condition describes.
 
 **This is why patch 1 ships alone.** Its value does not depend on a second reader; patches 2–3's value entirely does, and building enforcement with no reader to enforce against is the anticipatory-package failure the fleet's own cautionary precedent (`ayn`) embodies. Landing it inside `ir` removes the packaging overhead without making speculative code less speculative.
 
 ## 8. How we would know this was wrong
 
-- **D20 cannot be answered — a second human or machine, and one shared corpus, named before code.** The old plan measured this ninety days *after* the first commit; making it a precondition costs nothing and is the difference between a module and a deletion cycle. If both blanks stay empty, only patch 1 lands.
+- **D20 cannot be answered — a second human or machine, and one shared corpus, named before code.** The old plan measured this ninety days *after* the first commit; making it a precondition costs nothing and is the difference between a module and a deletion cycle. If the blanks stay empty, only patch 1 lands.
 - **`tests/test_leakage.py` cannot be made to pass against the default retriever.** Then the central promise is unavailable and the output is a bug report on `ir/retrieve.py`, not a release.
 - **`ir` stops pre-filtering, or the `filter_fields` merge order changes.** Previously that silently broke a promise across a package boundary; it is now a red test in the same suite as the change.
 - **The per-principal lexical-index cache blows memory.** `_candidate_key(surfaces, filter)` (`ir/retrieve.py:136-146`) puts the serialised filter in the BM25 cache key, so each distinct principal set builds its own index over its own candidate set. **Measure this now** against the real `skills` and `packages` corpora with two synthetic principal sets, rather than waiting for it to fire (D17).

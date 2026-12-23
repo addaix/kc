@@ -26,7 +26,7 @@ Four parts per entry: **Question**, **Options**, **Settled by** — an experimen
 
 **Question.** `ir` took the `doc_filter=` seam but not the vocabulary (D13), which leaves the contract homeless.
 
-**Options.** (i) `priv`, beside `claude_transcripts` and `align` — zero-dependency, already home to the `Finding` shape the checks adopt and to the weekly channel that reads them. (ii) Its own distribution. (iii) `lacing` — struck: provenance vocabulary but no retrieval operator, and its Postgres store already answered the access question by binding `(owner_id, project_id)` at construction.
+**Options.** (i) A module in a package that already exists — no new dependency, and no new distribution to maintain. (ii) Its own distribution. (iii) `lacing` — struck: provenance vocabulary but no retrieval operator, and its Postgres store already answered the access question by binding `(owner_id, project_id)` at construction.
 
 **Settled by.** How many repos consume the contract. One is a module; three with independent release cycles is a distribution. Today: zero, so (i) is the honest default.
 
@@ -36,23 +36,23 @@ Four parts per entry: **Question**, **Options**, **Settled by** — an experimen
 
 ## Blocked on the owner
 
-### D1. Who publishes the distribution — live: D13 settled against `ir`
+### D1. Under what name does the distribution ship — live: D13 settled against `ir`
 
-**Question.** Two corrections. PyPI `kc` belongs to the owner's **own second publishing identity**, so a transfer is self-service, not third-party-blocked — but that fleet is live (`kc` 0.0.7 shipped 2026-08-29, meaning "Utils for filtering"). `thorwhalen/kc` returns 404; the checkout has no remote.
+**Question.** The PyPI name `kc` is taken: 0.0.7 shipped 2026-08-29, meaning "Utils for filtering". Publishing under it changes what that name means.
 
-**Options.** (i) Transfer repo and project. (ii) Publish from the second identity. (iii) A different name. (iv) Nothing — it lands in `ir`.
+**Options.** (i) Reuse `kc`. (ii) A different name. (iii) Nothing — it lands in `ir`.
 
-**Settled by.** D23. D13 is settled (`ir` kept only the `doc_filter=` seam), so (iv) is out and this entry follows where the wrapper lives: if D23 lands it in `priv` as a module, it retires there; if it becomes a distribution, the credential work moves **ahead of the first commit** as a `manual-task` issue, not to first release.
+**Settled by.** D23. D13 is settled (`ir` kept only the `doc_filter=` seam), so (iii) is out and this entry follows where the wrapper lives: if D23 lands it in an existing package as a module, it retires there; if it becomes a distribution, the question of the name moves **ahead of the first commit**, not to first release.
 
-**Seam.** none — a credential fact, follows D23 (D13 is settled).
+**Seam.** none — a fact about the name, follows D23 (D13 is settled).
 
 ### D21. Is the `kc` name taken or a new one — live with D1
 
-**Question.** Taking `kc` means removing a package from an active fleet's publish ledger and changing what `pip install kc` means for anyone who depended on it.
+**Question.** Taking `kc` changes what `pip install kc` means for anyone who depended on it.
 
-**Options.** (i) Take `kc`. (ii) A new name; leave 0.0.7 alone.
+**Options.** (i) Use `kc`, if it can be made available. (ii) A new name; leave 0.0.7 alone.
 
-**Settled by.** Whether the published `kc` has downloads attributable to a real consumer. None → (i) is clean; any → (ii), since a semantic hijack is not worth a parked name. Deciding before a first release costs one command; after, a yank.
+**Settled by.** Whether the published `kc` has downloads attributable to a real consumer. None → (i) is clean; any → (ii), since a semantic hijack is not worth a parked name. Decide before a first release: after it, the only way back is a yank.
 
 **Seam.** none — contingent on D23 producing a distribution.
 
@@ -82,11 +82,11 @@ Four parts per entry: **Question**, **Options**, **Settled by** — an experimen
 
 ### D4. Whether a second consumer exists — the kill condition fired
 
-**Question.** The old entry gave `reelee` one quarter and named its own kill condition: *"if that consumer lands enforcement inline instead… a reason to delete rather than argue."*
+**Question.** The old entry gave the package a quarter to find a consumer, and named its own kill condition: if enforcement gets written inline in the package that needs it, that is a reason to delete rather than argue.
 
 **Options.** (i) Wait to be adopted. (ii) Propose the wiring upstream.
 
-**Settled by.** **Already, against the package.** `reelee/authz.py` (824 lines) and its 168-line MCP middleware shipped a per-caller capability chokepoint in production. Honest qualification: `reelee` solved a *different* problem — capability authz over projects at a tool boundary, never touching a ranker — so it does not refute the problem, only settles the *placement*.
+**Settled by.** **Already, against the package.** Access checks here are written inside the package that owns the domain, as `lacing`'s Postgres store does. That does not refute the problem, only settles the *placement*.
 
 **Seam.** none — the evidence arrived.
 
@@ -106,11 +106,11 @@ Four parts per entry: **Question**, **Options**, **Settled by** — an experimen
 
 ### D5. Is this fleet actually multi-principal
 
-**Question.** The contract is ceremony unless real queries resolve to more than one principal. **The old day-one answer does not survive verification:** `sessions` is absent from `~/.config/ir/corpora.json` and its directory is a 0-byte scaffold, so it would have had to be built in order to be guarded.
+**Question.** The contract is ceremony unless real queries resolve to more than one principal. **The old day-one answer does not survive verification:** the corpus it named did not exist yet, so it would have had to be built in order to be guarded.
 
-**Options.** (i) Two accounts on one machine. (ii) Client corpora beside personal ones. (iii) Neither, in practice.
+**Options.** (i) One person's own material, split into several corpora. (ii) Corpora of different sensitivity in one installation. (iii) Neither, in practice.
 
-**Settled by.** (i) fails: the split's own SSOT documents a **billing** boundary — "same person, same way of working" — whose failure mode is spending the wrong subscription. (ii) fails: separate indices, and an ACL cannot refuse an authorized caller. So (iii) holds today, and the ninety-day retrospective becomes a pre-condition (D20).
+**Settled by.** (i) fails: one person is one reader, however the material is split. (ii) fails: separate indices, and an ACL cannot refuse an authorized caller. So (iii) holds today, and the ninety-day retrospective becomes a pre-condition (D20).
 
 **Seam.** none — the kill criterion, now measured before the code rather than after.
 
@@ -118,7 +118,7 @@ Four parts per entry: **Question**, **Options**, **Settled by** — an experimen
 
 **Question.** Patches 2–3 are gated on three blanks: a second human or machine, one corpus both read, and a reader who is not the author.
 
-**Options.** (i) A named engagement with a named second reader. (ii) An agent as a distinct principal (D15). (iii) No third answer.
+**Options.** (i) A named project with a named second reader. (ii) An agent as a distinct principal (D15). (iii) No third answer.
 
 **Settled by.** Writing the three names down. If they cannot be written, only patch 1 lands. It costs nothing and is the difference between a module and a deletion cycle.
 

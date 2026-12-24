@@ -5,7 +5,7 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-23 17:39 UTC** from commit <a href="https://github.com/addaix/kc/commit/4b3a8f095fb59fa0f40e9109e8ff4d640274fb03"><code>4b3a8f0</code></a> on branch <code>main</code>, for **kc 0.0.8** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-24 01:05 UTC** from commit <a href="https://github.com/addaix/kc/commit/7eab8acd1ca5ee785352e95fb1e96b73e19ae935"><code>7eab8ac</code></a> on branch <code>main</code>, for **kc 0.0.8** (from <code>pyproject.toml</code>).
 
 :::{warning}
 The documentation and the package may be misaligned:
@@ -17,7 +17,7 @@ The documentation and the package may be misaligned:
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/addaix/kc/commit/4b3a8f095fb59fa0f40e9109e8ff4d640274fb03"><code>4b3a8f095fb59fa0f40e9109e8ff4d640274fb03</code></a> |
+| Commit | <a href="https://github.com/addaix/kc/commit/7eab8acd1ca5ee785352e95fb1e96b73e19ae935"><code>7eab8acd1ca5ee785352e95fb1e96b73e19ae935</code></a> |
 | Branch | <code>main</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,9 +28,9 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>addaix/kc</code> |
-| Run | <a href="https://github.com/addaix/kc/actions/runs/51396326465">51396326465</a> |
+| Run | <a href="https://github.com/addaix/kc/actions/runs/51478868655">51478868655</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>4b3a8f095fb59fa0f40e9109e8ff4d640274fb03</code> (in the history of the built commit) |
+| Event commit | <code>7eab8acd1ca5ee785352e95fb1e96b73e19ae935</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -61,7 +61,7 @@ Latest release: <a href="https://pypi.org/project/kc/0.0.7/">0.0.7</a>, older th
 
 ```bash
 git clone https://github.com/addaix/kc && cd kc
-git checkout 4b3a8f095fb59fa0f40e9109e8ff4d640274fb03
+git checkout 7eab8acd1ca5ee785352e95fb1e96b73e19ae935
 pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

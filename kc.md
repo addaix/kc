@@ -1,4 +1,4 @@
-> built 2026-12-23 17:39 UTC from 4b3a8f0 (main) · kc 0.0.8. Details: build_info.json
+> built 2026-12-24 01:05 UTC from 7eab8ac (main) · kc 0.0.8. Details: build_info.json
 
 # index.html.md
 
@@ -61,7 +61,7 @@ that plan is approved, so treat anything here as provisional.
 
 # About this build
 
-This documentation was built on **2026-12-23 17:39 UTC** from commit 4b3a8f0 on branch main, for **kc 0.0.8** (from pyproject.toml).
+This documentation was built on **2026-12-24 01:05 UTC** from commit 7eab8ac on branch main, for **kc 0.0.8** (from pyproject.toml).
 
 #### WARNING
 The documentation and the package may be misaligned:
@@ -72,7 +72,7 @@ The documentation and the package may be misaligned:
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 4b3a8f095fb59fa0f40e9109e8ff4d640274fb03 |
+| Commit              | 7eab8acd1ca5ee785352e95fb1e96b73e19ae935 |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -83,9 +83,9 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | addaix/kc                                                                     |
-| Run          | 51396326465                                                                   |
+| Run          | 51478868655                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 4b3a8f095fb59fa0f40e9109e8ff4d640274fb03 (in the history of the built commit) |
+| Event commit | 7eab8acd1ca5ee785352e95fb1e96b73e19ae935 (in the history of the built commit) |
 
 ## Tools
 
@@ -116,7 +116,7 @@ Latest release: 0.0.7, older than the documented version (0.0.8).
 
 ```bash
 git clone https://github.com/addaix/kc && cd kc
-git checkout 4b3a8f095fb59fa0f40e9109e8ff4d640274fb03
+git checkout 7eab8acd1ca5ee785352e95fb1e96b73e19ae935
 pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

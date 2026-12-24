@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-23T17:39:01Z",
+  "built_at": "2026-12-24T01:05:39Z",
   "package": {
     "name": "kc",
     "version": "0.0.8",
@@ -9,24 +9,24 @@
   },
   "git": {
     "available": true,
-    "commit": "4b3a8f095fb59fa0f40e9109e8ff4d640274fb03",
-    "short_commit": "4b3a8f0",
+    "commit": "7eab8acd1ca5ee785352e95fb1e96b73e19ae935",
+    "short_commit": "7eab8ac",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/addaix/kc",
-    "commit_url": "https://github.com/addaix/kc/commit/4b3a8f095fb59fa0f40e9109e8ff4d640274fb03",
+    "commit_url": "https://github.com/addaix/kc/commit/7eab8acd1ca5ee785352e95fb1e96b73e19ae935",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "addaix/kc",
-    "sha": "4b3a8f095fb59fa0f40e9109e8ff4d640274fb03",
+    "sha": "7eab8acd1ca5ee785352e95fb1e96b73e19ae935",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "51396326465",
-    "run_url": "https://github.com/addaix/kc/actions/runs/51396326465",
+    "run_id": "51478868655",
+    "run_url": "https://github.com/addaix/kc/actions/runs/51478868655",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -64,7 +64,7 @@
     "relation": "ahead",
     "error": null
   },
-  "reproduce": "git clone https://github.com/addaix/kc && cd kc\ngit checkout 4b3a8f095fb59fa0f40e9109e8ff4d640274fb03\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/addaix/kc && cd kc\ngit checkout 7eab8acd1ca5ee785352e95fb1e96b73e19ae935\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
